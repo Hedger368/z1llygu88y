@@ -321,9 +321,10 @@ async def changelog(msg, *args):
     """zh0wz d4 ch4ng3l0g f0r 4 g1v3n upd4t3!!!
     
     `z!changelog [version]` (v3rz10n d3f4ultz t0 d4 curr3nt v3rz10n 1f n0t z3t!!)"""
-    requested_version = args[0].strip().lower()
-    if len(requested_version) == 0:
+    if len(args) == 0:
         requested_version = ver
+    else:
+        requested_version = args[0].strip().lower()
     reply = f'ch4ng3l0g f0r upd4t3 {requested_version}:\n'
     cur.execute('SELECT changelog FROM changelogs WHERE update = %s', (requested_version,))
     changelog = cur.fetchone()
@@ -331,7 +332,10 @@ async def changelog(msg, *args):
         reply = "1nv4l1d v3rz10n, z0rry..."
     else:
         reply += changelog[0]
-    await msg.reply(reply)
+    if len(reply) <= 650:
+        await msg.reply(reply)
+    else:
+        await msg.author.send(reply)
 
 @bot.command(hidden=True, name="9xomer")
 async def xomer(msg):
