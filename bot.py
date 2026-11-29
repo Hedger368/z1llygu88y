@@ -31,7 +31,7 @@ intents.message_content = True
 word_accepted_endings = [" ", ".", ":", ";", ",", "?", "!", "-", ")", '"', "'", "}", "]", "~", "=", "+"]
 word_accepted_prefixes = [" ", "-", "~", "(", "[", "{", "=", "+", ]
 
-ver = "z1.0.3"
+ver = "z1.0.4"
 
 # cur.execute("SELECT u.username, MIN(g.attack) FROM users_gubbies ug JOIN users u ON u.id=ug.user_id JOIN gubbies g ON g.id=ug.gubby_id GROUP BY u.username")
 # all_rows = cur.fetchall()
@@ -692,6 +692,10 @@ async def battle(msg, member: Optional[discord.Member] = None, *args):
 
     if not get_user_gubbies(msg.author.name):
         await msg.reply("y0u d0n't h4v3 4ny gubb3hz!!!")
+        return
+
+    if not get_user_gubbies(msg.author.name, True):
+        await msg.reply("z0rry, but y0ur gubb3hz 4r3 4ll 4zl33p...")
         return
 
     if not msg.guild:

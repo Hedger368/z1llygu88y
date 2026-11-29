@@ -32,15 +32,16 @@ class BattleInviteMenu(View):
             if interaction.user.id != self.author.id:
                 await interaction.response.send_message("d1z butt0n 1znt f0r y0u!", ephemeral=True)
                 return
+
+            await func(interaction, args)
         
             # disables the other buttons after you press one, disables tam spamming
             for button in self.children:
                 if isinstance(button, discord.ui.Button):
                     button.disabled = True
                 
-            await interaction.response.edit_message(view=self)
+            await interaction.followup.edit_message(message_id=interaction.message.id, view=self)
 
-            await func(interaction, args)
         return callback
 
 class BattleWaveMenu(View):
