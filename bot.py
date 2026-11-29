@@ -799,7 +799,7 @@ async def loyal(msg):
     if current_factor > factor:
         await msg.reply(f"1'm curr3ntly l0y4l t0 {loyal_name}!!! th3y'r3 d4 b3zt!! :3")
     else:
-        cur.execute('TRUNCATE TABLE loyalty')
+        cur.execute('DELETE FROM loyalty')
         conn.commit()
         cur.execute('INSERT INTO loyalty (user_id, factor) VALUES (%s, %s)', (user_id, factor))
         conn.commit()

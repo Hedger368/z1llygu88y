@@ -163,9 +163,9 @@ def refresh_shop():
     current_date = date.today()
     if current_date == last_changed:
         return
-    cur.execute('TRUNCATE TABLE daily_shop')
+    cur.execute('DELETE FROM daily_shop')
     conn.commit()
-    cur.execute('TRUNCATE TABLE purchases')
+    cur.execute('DELETE FROM purchases')
     conn.commit()
     for i in range(4):
         num = randint(1,100)
