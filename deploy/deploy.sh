@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -xeuo pipefail
+set -euo pipefail
 umask 022
 
 app_root=/opt/z1llygu88y
