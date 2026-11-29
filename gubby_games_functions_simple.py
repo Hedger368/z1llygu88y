@@ -69,7 +69,7 @@ def change_balance(username: str, amount: int, cooldown=False):
 
     delay_delta = datetime.now(timezone.utc) - last_changed[0]
 
-    if cooldown and delay_delta.total_seconds() < 5:
+    if cooldown and delay_delta.total_seconds() < 20:
         return
 
     cur.execute(f"UPDATE coins SET coin_amount = %s, last_changed = NOW() FROM users u WHERE coins.user_id = u.id AND u.username = %s", (coin_balance + amount, username))
