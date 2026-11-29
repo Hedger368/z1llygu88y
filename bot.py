@@ -31,7 +31,7 @@ intents.message_content = True
 word_accepted_endings = [" ", ".", ":", ";", ",", "?", "!", "-", ")", '"', "'", "}", "]", "~", "=", "+"]
 word_accepted_prefixes = [" ", "-", "~", "(", "[", "{", "=", "+", ]
 
-ver = "z1.0.1"
+ver = "z1.0.2"
 
 # cur.execute("SELECT u.username, MIN(g.attack) FROM users_gubbies ug JOIN users u ON u.id=ug.user_id JOIN gubbies g ON g.id=ug.gubby_id GROUP BY u.username")
 # all_rows = cur.fetchall()
@@ -274,6 +274,7 @@ async def sing(msg, *args):
         lyrics = lyrics[0]
     
     await msg.reply(lyrics)
+    change_balance(msg.author.name, 1, True)
 
 @bot.command()
 async def pet(msg):
@@ -309,6 +310,7 @@ async def pet(msg):
         case 13:
             reply = "purrr :3"
     await msg.reply(reply)
+    change_balance(msg.author.name, 3, True)
 
 @bot.command()
 async def version(msg):
