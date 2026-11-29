@@ -496,6 +496,9 @@ async def initiate_battle(interaction: discord.Interaction, args: tuple):
     message = await interaction.channel.send('1n1t14l1z1ng b4ttl3...')
     red_user = args[0]
     blue_user = args[1]
+    if get_battle_status(get_user_id(red_user.name)) != 'outgoing':
+        await ephemeral(interaction, "z0rry, but y0u 4r3 un4bl3 t0 d0 th1z!")
+        return
     await red_user.send(f"{red_user.mention}, d4 b4ttl3 1z b3g1nn1ng!!! :3")
     share = args[2]
     if get_loyalty() == get_user_id(red_user.name):

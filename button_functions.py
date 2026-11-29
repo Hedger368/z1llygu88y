@@ -181,10 +181,13 @@ async def cancel_battle_request(interaction: discord.Interaction, args: tuple):
     conn.commit()
     await ephemeral(interaction, "c4nc3ll1ng b4ttl3 r3qu3zt...")
 
-async def decline_battle_request(interaction: discord.Interaction, args: tuple): 
+async def decline_battle_request(interaction: discord.Interaction, args: tuple):
     red_user = args[0]
     blue_user = args[1]
     red_id = get_user_id(red_user.name)
+    if get_battle_status(red_id) != 'outgoing':
+        await ephemeral(interaction, "z0rry, but y0u 4r3 un4bl3 t0 d0 th1z!")
+        return
     cur.execute("UPDATE battle_status SET status = 'not battle' WHERE user_id = %s", (red_id,))
     conn.commit()
     await ephemeral(interaction, "zucc3zfully d3cl1n3d r3qu3zt!! :3")
