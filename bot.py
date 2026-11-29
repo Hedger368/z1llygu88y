@@ -31,7 +31,7 @@ intents.message_content = True
 word_accepted_endings = [" ", ".", ":", ";", ",", "?", "!", "-", ")", '"', "'", "}", "]", "~", "=", "+"]
 word_accepted_prefixes = [" ", "-", "~", "(", "[", "{", "=", "+", ]
 
-ver = "z1.0.2"
+ver = "z1.0.3"
 
 # cur.execute("SELECT u.username, MIN(g.attack) FROM users_gubbies ug JOIN users u ON u.id=ug.user_id JOIN gubbies g ON g.id=ug.gubby_id GROUP BY u.username")
 # all_rows = cur.fetchall()
