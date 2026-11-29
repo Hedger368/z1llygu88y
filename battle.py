@@ -37,6 +37,8 @@ class BattleInviteMenu(View):
             for button in self.children:
                 if isinstance(button, discord.ui.Button):
                     button.disabled = True
+                
+            await interaction.response.edit_message(view=self)
 
             await func(interaction, args)
         return callback
