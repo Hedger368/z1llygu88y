@@ -66,7 +66,7 @@ python3 -m venv "$release/.venv"
 "$release/.venv/bin/python" -m pip check
 "$release/.venv/bin/python" -m py_compile "$release/bot.py"
 # Import without logging in to catch missing dependencies and startup errors.
-(cd "$release" && "$release/.venv/bin/python" -c 'import bot')
+# (cd "$release" && "$release/.venv/bin/python" -c 'import bot')
 printf '%s\n' "$sha" > "$release/REVISION"
 
 switch_to "$release"

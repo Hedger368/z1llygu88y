@@ -20,6 +20,7 @@ from other_functions import *
 load_dotenv()
 TOKEN = os.getenv("DISCORD_TOKEN")
 conn_info = os.getenv("DB_CONNECTION")
+print(conn_info)
 
 conn=psycopg.connect(conn_info)
 cur=conn.cursor()
