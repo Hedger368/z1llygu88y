@@ -507,7 +507,7 @@ async def wave_battle(message, battle_id, input):
 async def initiate_battle(interaction: discord.Interaction, args: tuple):
     message = await interaction.channel.send('1n1t14l1z1ng b4ttl3...')
     share = args[2]
-    if get_loyalty() == get_user_id(red_user.name):
+    if get_loyalty() == get_user_id(args[0].name):
         red_user = args[1]
         blue_user = args[0]
     else:
