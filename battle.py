@@ -317,6 +317,9 @@ async def conclude_battle(msg, battle_id, winner, input):
     cur.execute('DELETE FROM ongoing_battles WHERE id = %s', (battle_id,))
     conn.commit()
 
+    cur.executemany('DELETE FROM battle_effects WHERE gubby_id = %s', ((red_gubby,), (blue_gubby,)))
+    conn.commit()
+
     cur.executemany("UPDATE battle_status SET status = 'not battle' WHERE user_id = %s", ((red_userid,), (blue_userid,)))
     conn.commit()
 
