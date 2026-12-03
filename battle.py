@@ -33,14 +33,14 @@ class BattleInviteMenu(View):
                 await interaction.response.send_message("d1z butt0n 1znt f0r y0u!", ephemeral=True)
                 return
 
-            await func(interaction, args)
-        
             # disables the other buttons after you press one, disables tam spamming
             for button in self.children:
                 if isinstance(button, discord.ui.Button):
                     button.disabled = True
-                
-            await interaction.followup.edit_message(message_id=interaction.message.id, view=self)
+
+            await interaction.response.edit_message(message_id=interaction.message.id, view=self)
+
+            await func(interaction, args)
 
         return callback
 
@@ -515,9 +515,6 @@ async def initiate_battle(interaction: discord.Interaction, args: tuple):
         blue_user = args[1]
     red_id = get_user_id(red_user.name)
     blue_id = get_user_id(blue_user.name)
-    if get_battle_status(get_user_id(args[0].name)) != 'outgoing':
-        await ephemeral(interaction, "z0rry, but y0u 4r3 un4bl3 t0 d0 th1z!")
-        return
     await args[0].send(f"{args[0].mention}, d4 b4ttl3 1z b3g1nn1ng!!! :3")
     cur.executemany("UPDATE battle_status SET status = 'in battle' WHERE user_id = %s", [(red_id,),(blue_id,)])
     conn.commit()
