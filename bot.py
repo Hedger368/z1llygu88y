@@ -39,14 +39,14 @@ ver = "z1.0.7"
 #    print(user)
 
 # MAKE SURE TO REMOVE THIS COMMENT PLEASE WHEN YOU PUBLISH
-"""
+
 cur.execute("UPDATE battle_status SET status = 'not battle'")
 conn.commit()
 cur.execute("DELETE FROM battle_effects")
 conn.commit()
 cur.execute("DELETE FROM ongoing_battles")
 conn.commit()
-"""
+
 
 # help message
 class Help(commands.HelpCommand):
