@@ -809,6 +809,10 @@ async def loyal(msg):
         await msg.reply(f"1'm curr3ntly l0y4l t0 {loyal_name} :3!!! but, 1'v3 b33n m34n1ng t0 t3ll y0u d1z, {msg.author.name}... 1 th1nk y0u'r3 much c00l3r th4n {loyal_name}!!! <3")
         await bot.change_presence(status=discord.Status.online, activity=discord.CustomActivity(name=f'<3 {msg.author.name} ^_^'))
 
+@bot.command()
+async def catalogue(msg):
+    '''z33 3v3ry gubb3h y0u'v3 c0ll3ct3d!!!'''
+
 # @bot.command(hidden=True)
 # async def button(msg):
 #     view = BattleInviteMenu(msg.author)
