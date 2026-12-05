@@ -75,6 +75,7 @@ class BattleWaveMenu(View):
         async def callback(interaction: discord.Interaction):
             id = get_user_id(interaction.user.name)
             if id != self.tomove:
+                print(f"{datetime.now()} | {self.battle_id} - button pressed by wrong user")
                 await interaction.response.send_message("d1z butt0n 1znt f0r y0u!", ephemeral=True)
                 await defer(interaction)
                 return
@@ -84,10 +85,14 @@ class BattleWaveMenu(View):
                 if isinstance(button, discord.ui.Button):
                     button.disabled = True
 
+            print(f"{datetime.now()} | {self.battle_id} - disabling buttons")
             await interaction.response.edit_message(view=self)
 
+            print(f"{datetime.now()} | {self.battle_id} - calling function {func}")
             returning = await func(interaction, args)
+
             if func != resign_battle:
+                print(f"{datetime.now()} | {self.battle_id} - calling function wave_battle")
                 await wave_battle(self.message, self.battle_id, returning)
         return callback
 
@@ -169,6 +174,7 @@ async def battle_attack(interaction, args):
         if hp_after == 0:
             output += f'\n{owner_name} w0n d4 b4ttl3!!!! X3'
             await defer(interaction)
+            print(f"{datetime.now()} | {battle_id} - leaving battle_attack early")
             return output
 
     elif output == 'unset':
@@ -227,6 +233,7 @@ async def battle_attack(interaction, args):
                     change_hp_gubby(target, -1 * target_gubby.hp)
                     output += f"\n{move} f1n1zh3d 0ff d4 l4zt 0f {target_gubby.name}'z HP!\n{owner_name} w0n d4 b4ttl3!!!! X3"
                     await defer(interaction)
+                    print(f"{datetime.now()} | {battle_id} - leaving battle_attack early")
                     return output
         
         if get_status_strength(target,'permafrost') > 0:
@@ -249,6 +256,7 @@ async def battle_attack(interaction, args):
     return output
 
 async def resign_battle(interaction: discord.Interaction, args: tuple):
+    print(f"{datetime.now()} | {battle_id} - resigning")
     battle_id = args[0]
     resigner_id = args[1]
     message = args[2]
@@ -257,6 +265,7 @@ async def resign_battle(interaction: discord.Interaction, args: tuple):
     await defer(interaction)
 
 async def conclude_battle(msg, battle_id, winner, input):
+    print(f"{datetime.now()} | {battle_id} - concluding battle")
     cur.execute('SELECT red_userid, blue_userid, red_xpgained, blue_xpgained, red_combatant, blue_combatant, share FROM ongoing_battles WHERE id = %s', (battle_id,))
     battle_stats = cur.fetchone()
     red_userid = battle_stats[0]
@@ -379,6 +388,7 @@ async def wave_battle(message, battle_id, input):
             input += f"\nw4t!? {red_username} l3ft!?!? d4t c0w4rd!!!"
         except TypeError:
             input = f"\nw4t!? {red_username} l3ft!?!? d4t c0w4rd!!!"
+        print(f"{datetime.now()} | {battle_id} - leaving battle due to user leaving")
         await conclude_battle(message, battle_id, blue_userid, input)
         return
 
@@ -387,6 +397,7 @@ async def wave_battle(message, battle_id, input):
             input += f"\nw4t!? {blue_username} l3ft!?!? d4t c0w4rd!!!"
         except TypeError:
             input = f"\nw4t!? {blue_username} l3ft!?!? d4t c0w4rd!!!"
+        print(f"{datetime.now()} | {battle_id} - leaving battle due to user leaving")
         await conclude_battle(message, battle_id, red_userid, input)
         return
     
@@ -409,10 +420,12 @@ async def wave_battle(message, battle_id, input):
     blue_hp = cur.fetchone()[0]
 
     if red_hp <= 0:
+        print(f"{datetime.now()} | {battle_id} - leaving battle due to red gubby dying")
         await conclude_battle(message, battle_id, blue_userid, input)
         return
 
     if blue_hp <= 0:
+        print(f"{datetime.now()} | {battle_id} - leaving battle due to blue gubby dying")
         await conclude_battle(message, battle_id, red_userid, input)
         return
 
@@ -450,6 +463,7 @@ async def wave_battle(message, battle_id, input):
 
                     if battle_gubby.hp <= 0:
                         input += f'\n{battle_gubby.name} f41nt3d!\n{get_username(enemy_gubby.owner_id)} w0n d4 b4ttl3!!!'
+                        print(f"{datetime.now()} | {battle_id} - leaving battle due to gubby dying from burning")
                         await conclude_battle(message, battle_id, enemy_gubby.owner_id, input)
                         return
 
@@ -468,6 +482,7 @@ async def wave_battle(message, battle_id, input):
                     battle_gubby = BattleGubby(gubby)
                     if battle_gubby.hp <= 0:
                         input += f'\n{battle_gubby.name} f41nt3d!\n{get_username(enemy_gubby.owner_id)} w0n d4 b4ttl3!!!'
+                        print(f"{datetime.now()} | {battle_id} - leaving battle due to gubby dying from replicate")
                         await conclude_battle(message, battle_id, enemy_gubby.owner_id, input)
                         return
                 
